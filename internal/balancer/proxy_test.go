@@ -267,7 +267,9 @@ func TestRequestBodyIsReplayedOnRetry(t *testing.T) {
 		http.Error(w, "busy", http.StatusServiceUnavailable)
 	})
 	echo := startHandler(t, func(w http.ResponseWriter, r *http.Request) {
-		_, _ = io.Copy(w, r.Body)
+		// read everything first: an HTTP/1 handler may not read the body after writing
+		b, _ := io.ReadAll(r.Body)
+		_, _ = w.Write(b)
 	})
 	_, front := startLB(t, testConfig(t, config.RoundRobin, failing.URL, echo.URL))
 	payload := strings.Repeat("data ", 1000)
