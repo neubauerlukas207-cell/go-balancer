@@ -1,0 +1,30 @@
+{
+  "listen": ":8080",
+  "admin_listen": ":9090",
+  "strategy": "round_robin",
+  "backends": [
+    { "name": "a", "url": "http://127.0.0.1:9001" },
+    { "name": "b", "url": "http://127.0.0.1:9002" }
+  ],
+  "health_check": {
+    "path": "/healthz",
+    "interval": "1s",
+    "timeout": "500ms",
+    "max_backoff": "15s",
+    "healthy_threshold": 2,
+    "unhealthy_threshold": 2
+  },
+  "circuit_breaker": {
+    "failure_threshold": 3,
+    "open_timeout": "10s"
+  },
+  "retry": {
+    "max_attempts": 3,
+    "max_body_bytes": 1048576
+  },
+  "timeouts": {
+    "dial": "1s",
+    "response_header": "10s",
+    "shutdown": "10s"
+  }
+}
