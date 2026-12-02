@@ -1,0 +1,17 @@
+# Sestavené binárky
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+coverage.*
+
+# Editory a OS
+.idea/
+.vscode/
+.DS_Store
+
+# Tajné a lokální soubory
+.env
+.env.*
+.claude/settings.local.json
