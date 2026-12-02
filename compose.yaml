@@ -1,0 +1,23 @@
+# Demo: balancer with two backends (weights 3:1).
+#   docker compose up --build
+#   curl localhost:8080/        -> "a GET / ..." / "b GET / ..."
+#   curl localhost:9090/metrics
+services:
+  balancer:
+    build: .
+    image: go-balancer:local
+    command: ["-config", "/etc/go-balancer/compose.json"]
+    volumes:
+      - ./examples/compose.json:/etc/go-balancer/compose.json:ro
+    ports:
+      - "8080:8080"
+      - "9090:9090"
+    depends_on: [backend-a, backend-b]
+
+  backend-a:
+    image: go-balancer:local
+    entrypoint: ["/usr/local/bin/dummy", "-addr", ":9001", "-name", "a"]
+
+  backend-b:
+    image: go-balancer:local
+    entrypoint: ["/usr/local/bin/dummy", "-addr", ":9001", "-name", "b"]
